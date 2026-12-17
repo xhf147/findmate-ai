@@ -1,18 +1,39 @@
-# FindMate AI GitHub 贡献核查说明
+# FindMate AI GitHub 贡献核查说明（含推送后补记）
 
-- 核查时间：2026-12-17（Asia/Shanghai）
+- 初始核查时间：2026-12-17（Asia/Shanghai，推送前）
+- 推送后补记：2026-12-17 14:16（Asia/Shanghai）
 - 核查对象：https://github.com/alpha5-rdx/findmate-ai 及其公开 fork
-- 数据来源：GitHub REST API（仓库、提交、贡献者、分支、fork、Issue、PR、Release、tag、milestone、Actions workflow、用户公开事件）
+- 数据来源：GitHub REST API（仓库、提交、贡献者、分支、fork、Issue、PR、Release、tag、milestone、Actions workflow、用户公开事件）及本地 git push 结果
 - 用途：第七组第 2 次进展报告的个人工作依据核对
 
-## 1 结论摘要
+## 0 最新状态（2026-12-17 推送后，以本节为准）
+
+- **已同步**：2026-12-17 06:15 UTC，向 `xhf147/findmate-ai` 的 `main` 推送 4 个阶段提交，远端 main 从 `efe28bd` 前进到 **`66b37b8`**；随后为把本说明的推送后补记纳入仓库，又追加 1 个 docs 同步提交，**当前 HEAD 以 GitHub 仓库页为准**。
+- 提交（旧→新）：
+
+| SHA | 提交信息 | 文件数 |
+|---|---|---:|
+| 06ce6ca | test(perf): add stage-2 performance test plan, benchmark and results | 6 |
+| 676555a | ci: add GitHub Actions and issue/PR templates | 4 |
+| f72895e | fix(ui): add Chinese ownership disclaimer to sidebar | 2 |
+| 66b37b8 | docs: add GitHub contribution audit for stage 2 | 1 |
+
+- **作者**：4 个阶段提交 author 名均为“熊福霖”，邮箱 `339416553+revive67@users.noreply.github.com`；GitHub 的 commit.author.login 为 **revive67**。Contributors 接口在首批提交后为 `alpha5-rdx` 8 次、`revive67` 4 次，追加 docs 同步提交后 revive67 再加 1。
+- **范围**：仅熊福霖第二阶段改动（11 个新增文件 + 2 个修改文件，`change_manifest.md`），未改 `ai/`、`database/`、`utils/` 等其他成员模块。
+- **未动上游**：`alpha5-rdx/findmate-ai` main 仍为 `efe28bd`；`Luoweb568/findmate-ai` main 仍为 `efe28bd`。
+- **CI**：push 触发 `.github/workflows/ci.yml`：首批 4 个提交对应 run id `49990551540`（2026-12-17T06:16:30Z，head `66b37b8`），随后 docs 同步提交也触发新的 run；实时结果以 GitHub Actions 页面为准。
+- **通道**：HTTPS fine-grained PAT 只有读权限（`git push` 返回 403），改用 SSH（revive67）成功；未修改仓库权限或分支保护。
+
+> 第 1—7 节是推送前（13:40 左右）的初始审计快照，当时确实没有组员提交；它能说明“原来的贡献状态”，**不再代表当前状态**。
+
+## 1 初始核查结论摘要（推送前快照）
 
 1. 仓库创建于 **2026-11-08 12:04:02 UTC**（北京时间 20:04:02），创建当天完成 8 次提交，最后一次是 **2026-11-08 15:05:35 UTC** 的 `efe28bd`。
 2. 这 8 次提交的 author 与 committer 均为 **Shah Murad Ali <shahmuradali555@gmail.com>**，对应 GitHub 账号 **alpha5-rdx**；贡献者接口也只返回 alpha5-rdx（8 次）。**没有任何一次提交来自组员账号。**
 3. 截至核查时，仓库仍只有 `main` 一个分支（HEAD = `efe28bd`）；没有 Issue、PR、Release、tag、milestone，Actions workflow 数为 0。
 4. 2026-11-18 出现两个 fork：**xhf147/findmate-ai**（11:58:46 UTC）与 **Luoweb568/findmate-ai**（14:06:41 UTC）。两个 fork 都停在 `efe28bd`，分支仍只有 `main`、提交仍为 8 次，**没有任何属于 fork 的新提交**。
 5. 公开事件显示：xhf147 只有 1 条 ForkEvent；Luoweb568 有 ForkEvent，且在 14:09:10 UTC 被加入 `xhf147/findmate-ai` 成为 collaborator（MemberEvent）。这只能说明 fork 与协作者关系，不能证明代码贡献。
-6. 结论：**从项目建立至今，GitHub 上看不到任何组员的代码/文档提交或 Issue/PR。** 组员账号能确认的活动仅是 11-18 的两次 fork 及一次 collaborator 邀请。文档里记录的分工只能当作文档证据，需本人确认。
+6. 初始结论（推送前）：**从项目建立到 2026-12-17 13:40 的 GitHub 上看不到任何组员的代码/文档提交或 Issue/PR。** 组员账号能确认的活动仅是 11-18 的两次 fork 及一次 collaborator 邀请。文档里记录的分工只能当作文档证据，需本人确认。这个初始结论已被第 0 节的推送后状态更新。
 
 ## 2 仓库与提交时间线
 
