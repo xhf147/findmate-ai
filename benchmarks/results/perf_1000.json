@@ -1,0 +1,256 @@
+{
+  "arguments": {
+    "size": 1000,
+    "repeats": 5,
+    "page_repeats": 3,
+    "seed": 20261217,
+    "embedding_mode": "controlled",
+    "planted_pairs": 200,
+    "timeout": 300,
+    "skip_submit": false,
+    "skip_pages": false,
+    "output": "benchmarks\\results\\perf_1000.json"
+  },
+  "environment": {
+    "captured_at": "2026-12-17T14:05:07+0800",
+    "os": "Windows-11-10.0.26300-SP0",
+    "system": "Windows",
+    "python": "3.12.8",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "cpu_count_logical": 20,
+    "ram_gb": 15.6,
+    "packages": {
+      "streamlit": "1.68.0",
+      "sentence-transformers": "6.3.0",
+      "torch": "2.15.0",
+      "scikit-learn": "1.10.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "Pillow": "13.0.0",
+      "pytest": "9.2.0"
+    }
+  },
+  "dataset": {
+    "size": 1000,
+    "seed": 20261217,
+    "lost": 500,
+    "found": 500,
+    "categories": [
+      "Books & Stationery",
+      "Clothing & Accessories",
+      "Documents & Cards",
+      "Electronics",
+      "Keys",
+      "Other",
+      "Sports & Toys",
+      "Wallets & Bags"
+    ],
+    "unique_locations": 16,
+    "fictional": true,
+    "embedding_mode": "controlled",
+    "planted_pairs": 200,
+    "embedding_build_sec_excluded": 0.0
+  },
+  "model_load_sec_excluded": 10.9726,
+  "matching": {
+    "what": "ai.matcher.run_matching(): full re-score of all open lost x found pairs",
+    "first_run_cold_cache_sec": 0.2776,
+    "pairs_stored_first_run": 200,
+    "runs": 5,
+    "samples_sec": [
+      0.1383,
+      0.092,
+      0.0928,
+      0.0955,
+      0.0946
+    ],
+    "min_sec": 0.092,
+    "median_sec": 0.0946,
+    "p95_sec": 0.1383,
+    "max_sec": 0.1383,
+    "pairs_stored_per_run": [
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "threshold_sec": 3.0,
+    "pass": true
+  },
+  "submit_to_candidates": {
+    "what": "embedding_for(new report) -> db.add_item -> run_matching -> list_matches(pending, 0.60)",
+    "runs": 5,
+    "samples_sec": [
+      0.1743,
+      0.1707,
+      0.1607,
+      0.1673,
+      0.1529
+    ],
+    "min_sec": 0.1529,
+    "median_sec": 0.1673,
+    "p95_sec": 0.1743,
+    "max_sec": 0.1743,
+    "embedding_sec": {
+      "runs": 5,
+      "samples_sec": [
+        0.0122,
+        0.0112,
+        0.0109,
+        0.0099,
+        0.0107
+      ],
+      "min_sec": 0.0099,
+      "median_sec": 0.0109,
+      "p95_sec": 0.0122,
+      "max_sec": 0.0122
+    },
+    "run_matching_sec": {
+      "runs": 5,
+      "samples_sec": [
+        0.1518,
+        0.1498,
+        0.1405,
+        0.1499,
+        0.1318
+      ],
+      "min_sec": 0.1318,
+      "median_sec": 0.1498,
+      "p95_sec": 0.1518,
+      "max_sec": 0.1518
+    },
+    "candidate_fetch_sec": {
+      "runs": 5,
+      "samples_sec": [
+        0.0043,
+        0.0047,
+        0.0047,
+        0.0032,
+        0.0052
+      ],
+      "min_sec": 0.0032,
+      "median_sec": 0.0047,
+      "p95_sec": 0.0052,
+      "max_sec": 0.0052
+    },
+    "threshold_sec": 3.0,
+    "pass": true
+  },
+  "page_first_screen": {
+    "method": "streamlit.testing.v1.AppTest, server-side script render (no browser paint)",
+    "threshold_sec": 2.0,
+    "page_repeats": 3,
+    "cold_first_run_sec": 0.4073,
+    "errors": [],
+    "pages": [
+      {
+        "runs": 3,
+        "samples_sec": [
+          0.0906,
+          0.0821,
+          0.0836
+        ],
+        "min_sec": 0.0821,
+        "median_sec": 0.0836,
+        "p95_sec": 0.0906,
+        "max_sec": 0.0906,
+        "page": "📊  Dashboard",
+        "markdown_elements_last": 1203,
+        "pass": true
+      },
+      {
+        "runs": 3,
+        "samples_sec": [
+          0.0347,
+          0.0137,
+          0.0137
+        ],
+        "min_sec": 0.0137,
+        "median_sec": 0.0137,
+        "p95_sec": 0.0347,
+        "max_sec": 0.0347,
+        "page": "🔎  Report Lost Item",
+        "markdown_elements_last": 8,
+        "pass": true
+      },
+      {
+        "runs": 3,
+        "samples_sec": [
+          0.01,
+          0.009,
+          0.009
+        ],
+        "min_sec": 0.009,
+        "median_sec": 0.009,
+        "p95_sec": 0.01,
+        "max_sec": 0.01,
+        "page": "📦  Report Found Item",
+        "markdown_elements_last": 8,
+        "pass": true
+      },
+      {
+        "runs": 3,
+        "samples_sec": [
+          0.0229,
+          0.0277,
+          0.0265
+        ],
+        "min_sec": 0.0229,
+        "median_sec": 0.0265,
+        "p95_sec": 0.0277,
+        "max_sec": 0.0277,
+        "page": "✨  Match Results",
+        "markdown_elements_last": 201,
+        "pass": true
+      },
+      {
+        "runs": 3,
+        "samples_sec": [
+          0.0082,
+          0.0088,
+          0.009
+        ],
+        "min_sec": 0.0082,
+        "median_sec": 0.0088,
+        "p95_sec": 0.009,
+        "max_sec": 0.009,
+        "page": "🧠  Smart Search",
+        "markdown_elements_last": 7,
+        "pass": true
+      },
+      {
+        "runs": 3,
+        "samples_sec": [
+          0.007,
+          0.0068,
+          0.0067
+        ],
+        "min_sec": 0.0067,
+        "median_sec": 0.0068,
+        "p95_sec": 0.007,
+        "max_sec": 0.007,
+        "page": "🗂️  Manage Reports",
+        "markdown_elements_last": 7,
+        "pass": true
+      },
+      {
+        "runs": 3,
+        "samples_sec": [
+          0.0083,
+          0.0079,
+          0.0086
+        ],
+        "min_sec": 0.0079,
+        "median_sec": 0.0083,
+        "p95_sec": 0.0086,
+        "max_sec": 0.0086,
+        "page": "🛡️  Admin Dashboard",
+        "markdown_elements_last": 6,
+        "pass": true
+      }
+    ],
+    "all_pages_pass": true,
+    "dataset_size": 1000
+  }
+}

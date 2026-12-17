@@ -1,0 +1,153 @@
+{
+  "arguments": {
+    "size": 0,
+    "repeats": 5,
+    "page_repeats": 3,
+    "seed": 20261217,
+    "embedding_mode": "controlled",
+    "planted_pairs": 200,
+    "timeout": 300,
+    "skip_submit": true,
+    "skip_pages": false,
+    "output": "benchmarks\\results\\perf_0_pages.json"
+  },
+  "environment": {
+    "captured_at": "2026-12-17T14:05:26+0800",
+    "os": "Windows-11-10.0.26300-SP0",
+    "system": "Windows",
+    "python": "3.12.8",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "cpu_count_logical": 20,
+    "ram_gb": 15.6,
+    "packages": {
+      "streamlit": "1.68.0",
+      "sentence-transformers": "6.3.0",
+      "torch": "2.15.0",
+      "scikit-learn": "1.10.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "Pillow": "13.0.0",
+      "pytest": "9.2.0"
+    }
+  },
+  "dataset": {
+    "size": 0,
+    "seed": 20261217
+  },
+  "page_first_screen": {
+    "method": "streamlit.testing.v1.AppTest, server-side script render (no browser paint)",
+    "threshold_sec": 2.0,
+    "page_repeats": 3,
+    "cold_first_run_sec": 0.5133,
+    "errors": [],
+    "pages": [
+      {
+        "runs": 3,
+        "samples_sec": [
+          0.0082,
+          0.0091,
+          0.0093
+        ],
+        "min_sec": 0.0082,
+        "median_sec": 0.0091,
+        "p95_sec": 0.0093,
+        "max_sec": 0.0093,
+        "page": "📊  Dashboard",
+        "markdown_elements_last": 7,
+        "pass": true
+      },
+      {
+        "runs": 3,
+        "samples_sec": [
+          0.0222,
+          0.0076,
+          0.0082
+        ],
+        "min_sec": 0.0076,
+        "median_sec": 0.0082,
+        "p95_sec": 0.0222,
+        "max_sec": 0.0222,
+        "page": "🔎  Report Lost Item",
+        "markdown_elements_last": 8,
+        "pass": true
+      },
+      {
+        "runs": 3,
+        "samples_sec": [
+          0.0327,
+          0.0095,
+          0.0111
+        ],
+        "min_sec": 0.0095,
+        "median_sec": 0.0111,
+        "p95_sec": 0.0327,
+        "max_sec": 0.0327,
+        "page": "📦  Report Found Item",
+        "markdown_elements_last": 8,
+        "pass": true
+      },
+      {
+        "runs": 3,
+        "samples_sec": [
+          0.0092,
+          0.0086,
+          0.0091
+        ],
+        "min_sec": 0.0086,
+        "median_sec": 0.0091,
+        "p95_sec": 0.0092,
+        "max_sec": 0.0092,
+        "page": "✨  Match Results",
+        "markdown_elements_last": 8,
+        "pass": true
+      },
+      {
+        "runs": 3,
+        "samples_sec": [
+          0.0067,
+          0.008,
+          0.0083
+        ],
+        "min_sec": 0.0067,
+        "median_sec": 0.008,
+        "p95_sec": 0.0083,
+        "max_sec": 0.0083,
+        "page": "🧠  Smart Search",
+        "markdown_elements_last": 7,
+        "pass": true
+      },
+      {
+        "runs": 3,
+        "samples_sec": [
+          0.007,
+          0.0073,
+          0.0068
+        ],
+        "min_sec": 0.0068,
+        "median_sec": 0.007,
+        "p95_sec": 0.0073,
+        "max_sec": 0.0073,
+        "page": "🗂️  Manage Reports",
+        "markdown_elements_last": 7,
+        "pass": true
+      },
+      {
+        "runs": 3,
+        "samples_sec": [
+          0.0074,
+          0.0277,
+          0.0092
+        ],
+        "min_sec": 0.0074,
+        "median_sec": 0.0092,
+        "p95_sec": 0.0277,
+        "max_sec": 0.0277,
+        "page": "🛡️  Admin Dashboard",
+        "markdown_elements_last": 6,
+        "pass": true
+      }
+    ],
+    "all_pages_pass": true,
+    "dataset_size": 0
+  }
+}
