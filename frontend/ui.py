@@ -357,8 +357,9 @@ def sidebar_settings_header() -> None:
 
 
 def sidebar_footer() -> None:
-    st.markdown('<div class="fm-side-card">💡 <b>Tip:</b> similarity is a guide, not proof of identity. '
-                'Always verify ownership before returning an item.</div>', unsafe_allow_html=True)
+    st.markdown('<div class="fm-side-card">💡 <b>提示：</b>相似度不等于所有权证明。'
+                'Similarity is a guide, not proof of identity — always verify ownership before returning an item.'
+                '</div>', unsafe_allow_html=True)
 
 
 def hero(title: str, subtitle: str, eyebrow: str = "FindMate AI", chips: list[str] | None = None) -> None:

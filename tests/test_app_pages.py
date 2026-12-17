@@ -115,3 +115,18 @@ def test_admin_pages_work_after_login(isolated_db):
     assert not at.exception
     assert len(at.tabs) == 3
     assert any("Mark as resolved" in b.label for b in at.button)
+
+
+def test_sidebar_keeps_the_fixed_ownership_disclaimer(isolated_db, monkeypatch):
+    """FR-08 / meeting action 3: the sidebar hint must stay visible in Chinese."""
+    _no_secrets(monkeypatch)
+    at = _open()
+    sidebar_text = "\n".join(m.value for m in at.sidebar.markdown)
+    assert "相似度不等于所有权证明" in sidebar_text
+    assert "not proof of identity" in sidebar_text
+
+    # The hint is a fixed sidebar element, not a match-results-only caption.
+    at.sidebar.radio[0].set_value(at.sidebar.radio[0].options[3]).run()
+    assert not at.exception
+    sidebar_text = "\n".join(m.value for m in at.sidebar.markdown)
+    assert "相似度不等于所有权证明" in sidebar_text
