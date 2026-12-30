@@ -429,6 +429,7 @@ def test_ac_p0_12_edit_own_report_updates_its_vector_and_matches_leaving_others_
 
     edited = db.get_item(lost1)
     assert edited["name"] == "Red canvas tote bag"
+    assert edited["contact_number"] == LOST_WALLET["phone"], "blank replacement must keep the number"
     assert edited["embedding"] != vector_before
     new_text = item_text(edited["name"], edited["description"], edited["category"])
     assert new_text != before_text
@@ -492,6 +493,12 @@ def test_ac_p0_14_resolve_closes_case_and_reopening_both_reports_restores_matche
     assert [m["status"] for m in db.list_matches()] == ["resolved"]
     assert db.get_item(lid)["status"] == "resolved" and db.get_item(fid)["status"] == "resolved"
 
+    # SEC-07 / user manual §5.6: a resolved report is read-only, including deletion.
+    manage = _open(5, session={"manage_email": "sara@example.com"})
+    assert not manage.exception
+    assert "This case is resolved" in _visible_text(manage)
+    assert not any("Delete report" in b.label or "Save changes" in b.label for b in manage.button)
+
     # match results no longer show the closed case
     at_results = _open(3)
     page = _visible_text(at_results)
@@ -503,6 +510,10 @@ def test_ac_p0_14_resolve_closes_case_and_reopening_both_reports_restores_matche
     _click(at, "Re-open report")
     assert not at.exception, _errors(at)
     assert db.get_item(lid)["status"] == "open" and db.get_item(fid)["status"] == "resolved"
+    assert not db.list_matches("pending")
+    manage.run()
+    assert any("Delete report" in b.label for b in manage.button)
+    assert any("Save changes" in b.label for b in manage.button)
     # one side open is not enough for a pair; reopen the other report too
     at = _open(ADMIN_PAGE, secrets={"ADMIN_PASSWORD": PW}, session={"is_admin": True})
     at.number_input[0].set_value(fid)
@@ -548,7 +559,8 @@ def test_ac_p0_15_public_pages_never_expose_other_peoples_email_or_phone(isolate
     at.text_input[0].input("sara.private@example.com")
     _click(at, "Find reports")
     assert not at.exception
-    blob = _visible_text(at)
+    # Include editable widget values: they are not part of the Markdown tree.
+    blob = _visible_text(at) + "\n" + "\n".join(w.value for w in at.text_input)
     assert "1 report(s) for sara.private@example.com" in blob
     for phone in phones:
         assert phone not in blob

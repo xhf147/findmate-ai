@@ -416,7 +416,7 @@ def empty_state(icon: str, title: str, text: str) -> None:
 
 def disclaimer() -> None:
     st.markdown(
-        '<div class="fm-disclaimer">⚠️ <b>Similarity is not proof of identity.</b> Scores show how closely '
+        '<div class="fm-disclaimer">⚠️ <b>相似度不等于所有权证明。 Similarity is not proof of identity.</b> Scores show how closely '
         'two descriptions match in meaning. Always verify ownership (unique marks, contents, proof of '
         'purchase) before returning an item.</div>', unsafe_allow_html=True)
 

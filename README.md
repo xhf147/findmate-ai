@@ -4,7 +4,7 @@
 A report of a *"dark billfold with a university identity card"* is matched to a *"black leather wallet with a student ID"*, even though the two descriptions share almost no words.
 
 🌐 **Live application:** <https://findmate-ai-dhxvmhdgri3ju4fgkedida.streamlit.app/>
-📦 **Source code:** <https://github.com/alpha5-rdx/findmate-ai>
+📦 **Group repository:** <https://github.com/xhf147/findmate-ai> · **Upstream:** <https://github.com/alpha5-rdx/findmate-ai>
 
 ---
 
@@ -137,7 +137,7 @@ straight from your browser. (The Admin Dashboard is only available to the app ow
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/alpha5-rdx/findmate-ai.git
+git clone https://github.com/xhf147/findmate-ai.git
 cd findmate-ai
 
 # 2. (Recommended) create a virtual environment
@@ -199,7 +199,7 @@ The old default password used by earlier versions is **rejected on purpose**, an
 2. **Report an item:** open **Report Lost Item** or **Report Found Item**, fill in the form (all text fields need 3+ characters, the description 10+, e-mail needs `@` and `.com`, contact number is exactly 11 digits) and submit. Potential matches appear under the form, which is cleared for the next report.
 3. **Review matches:** **Match Results** lists pairs by similarity. Use the **Matching threshold** slider in the sidebar to make matching stricter or looser.
 4. **Search:** **Smart Search** accepts natural language such as *"something to unlock my car, with a red tag"*.
-5. **Manage your reports:** **Manage Reports** → enter the e-mail used in the report → edit, or delete (a confirmation dialog appears first).
+5. **Manage your reports:** **Manage Reports** → enter the e-mail used in the report → edit or confirm deletion of an open report. Resolved reports are read-only. Leave the new phone field blank to keep the current number; the saved number is not displayed.
 6. **Admin:** **Admin Dashboard** → sign in → review matches with contact details, **Mark as resolved** (after confirming), re-open cases, view statistics and download a CSV. Use **Sign out of admin** when finished.
 
 Contact details (e-mail, phone) are visible to administrators only. The administrator contacts the people involved to arrange the return.
@@ -219,15 +219,17 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-The suite (62 tests) covers form validation, admin-password loading (missing, blank, revoked default, secret vs. environment variable),
+The repository suite covers form validation, admin-password loading (missing, blank, revoked default, secret vs. environment variable),
 end-to-end page tests that open every page and log in to the Admin Dashboard using Streamlit's `AppTest`, the 16 SRS P0
 acceptance cases AC-P0-01..16 (`tests/test_acceptance_p0.py`), and non-functional checks for uploads, privacy disclosures
-and atomic writes (`tests/test_nonfunctional.py`). Tests use a temporary database, so they never touch `data/findmate.db`.
+and atomic writes (`tests/test_nonfunctional.py`). Report-management checks cover phone replacement and deletion safeguards
+(`tests/test_manage_reports.py`). Tests use a temporary database, so they never touch `data/findmate.db`.
 
 Test evidence and reports:
 
+- [软件测试计划 V1.0 · 版本、用例与证据对照](docs/software-test-plan.md) - course attachments 10–13, release snapshot vs. repository tests, known issues and retests
 - [`docs/p0-acceptance-test-record.md`](docs/p0-acceptance-test-record.md) - P0 acceptance execution record (AC-P0-01..16)
-- [`docs/test-report.md`](docs/test-report.md) - full test report: 62 tests, performance/scale, browser FCP/LCP, known issues
+- [`docs/test-report.md`](docs/test-report.md) - supplemental report at `c4eee6a`: 62 tests, performance/scale, browser FCP/LCP, known issues
 - [`docs/performance-test-report.md`](docs/performance-test-report.md) - stage-2 performance report (FM-TR-2026-002)
 - [`benchmarks/README.md`](benchmarks/README.md) - how to reproduce the benchmarks (AppTest, Edge browser, 1,000/5,000 reports)
 

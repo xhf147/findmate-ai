@@ -1,5 +1,8 @@
 # FindMate AI P0 验收用例执行记录
 
+> **仓库补充回归（`c4eee6a`）**。课程验收以附件 10《软件测试计划 V1.0》附录 B 为准：2026-12-28 按 `7e00347` 执行 16 项。
+> 本文记录 12 月 30 日同一组 AC 编号的自动化复核，不另计 16 项验收，也不是独立的课程附件。见[版本与用例对照](software-test-plan.md)。
+
 | 项目 | 内容 |
 |---|---|
 | 文档编号 | FM-AR-2026-001 |
@@ -12,7 +15,7 @@
 | 执行环境 | Microsoft Windows 11 10.0.26300；i7-13650HX（14 核 20 线程）；内存 15.6 GB；CPython 3.12.8；streamlit 1.68.0；sentence-transformers 6.3.0；torch 2.15.0；scikit-learn 1.10.0；numpy 2.5.5；pandas 3.1.2；Pillow 13.0.0；pytest 9.2.0；模型 sentence-transformers/all-MiniLM-L6-v2（本地缓存，加载耗时不计入业务断言） |
 | 执行命令 | .venv/Scripts/python.exe -m pytest tests/test_acceptance_p0.py -q（全量：python -m pytest -q） |
 | 执行结果 | 16 passed / 0 failed；全量 62 passed in 41.46 s（JUnit：tests=62, failures=0, errors=0, skipped=0） |
-| 原始记录 | JUnit XML：pytest_results_final_20261230.xml；全量日志：pytest_full_final_20261230.log（随附件 12 归档） |
+| 原始记录 | 测试工作区留存：pytest_results_final_20261230.xml、pytest_full_final_20261230.log；仓库复核见 [CI 记录](https://github.com/xhf147/findmate-ai/actions/runs/52743974928) |
 
 ## 1 执行结论
 
@@ -53,6 +56,7 @@
 1. **日期控件口径（AC-P0-05）**：表单日期控件的 max 为今天，正常浏览器操作无法选择明天；即使绕过控件强制写入，AppTest/浏览器值也会被夹回今天。服务端同一校验函数对未来日期返回明确提示，因此从"不可选 + 校验拒绝 + 不落库"三层满足该用例。
 2. **结案与重开口径（AC-P0-14）**：结案会同时关闭配对双方的报告；后台"All reports"按报告 ID 重新打开。只重开一方时仍不会形成新的 open×open 配对；把双方都重新打开后 run_matching 自动恢复候选。这是当前实现的既定行为，已在记录中如实说明。
 3. **模型降级口径（AC-P0-16）**：模型不可用期间不写入缺少向量的报告，与 NFR-REL-001"报告写入与向量入库在同一事务内完成，失败不得留下缺向量的记录"保持一致；页面不崩溃、已填内容保留、原因与恢复步骤完整展示，模型恢复后无需重启即可继续上报与检索。
-4. **阈值滑块（AC-P0-10）**：AppTest 通过 set_value(0.75) 触发与拖动滑块相同的重跑逻辑；服务端列表过滤与页面显示结果均已断言。浏览器级真实拖动与首屏数据见《FindMate AI 完整测试报告》及 benchmarks/results/browser_pages_empty.json。
+4. **阈值滑块（AC-P0-10）**：AppTest 通过 set_value(0.75) 触发与拖动滑块相同的重跑逻辑；服务端列表过滤与页面显示结果均已断言。浏览器基准测量首屏与切页，不作为真实拖动的证据。
 5. **模型与数据**：07、08、11、12 使用真实 all-MiniLM-L6-v2；09、10、14 使用受控向量复现分数边界；所有邮箱、手机号、姓名均为虚构测试数据；不读写真实数据库与上传目录。
 6. **与 SRS 追踪**：16 条编号对应 SRS 表 21；非功能项 SEC-001/002/003、PRI-001/002/003、REL-001/002、PERF-001/002/003/004 的执行证据见《FindMate AI 完整测试报告》（docs/test-report.md）。
+7. **联系方式（AC-P0-15）**：上表为当时文本扫描结果，扫描范围不含控件值。复核时发现旧版编辑框会预填已存手机号。现已将编辑框纳入断言，改用留空保留、填新号替换的方式，不再回填原号。邮箱查询仍不验证身份（KI-04）。

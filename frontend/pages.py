@@ -233,6 +233,10 @@ def smart_search() -> None:
 def manage_reports() -> None:
     ui.hero("Manage Reports", "View, update or delete the reports you submitted.",
             eyebrow="My reports", chips=["Look up by email"])
+    # Clear the replacement field only after a successful save, before rendering widgets.
+    saved_id = st.session_state.pop("updated_report_id", None)
+    if saved_id is not None:
+        st.session_state[f"new_phone_{saved_id}"] = ""
     flash = st.session_state.pop("manage_flash", None)  # message set just before a rerun
     if flash:
         st.success(flash)
@@ -275,7 +279,9 @@ def _edit_form(it: dict) -> None:
             except ValueError:
                 d0 = date.today()
             when = c4.date_input("Date", d0, max_value=date.today())
-            phone = c5.text_input("Contact number (11 digits)", it.get("contact_number") or "", max_chars=11)
+            # Email lookup is not identity verification. Never send the stored number to the widget.
+            phone = clean(c5.text_input("New contact number (11 digits)", key=f"new_phone_{it['id']}",
+                                        placeholder="Leave blank to keep current number", max_chars=11)) or None
             new_img = st.file_uploader("Replace photo (optional)", type=IMG_TYPES)
             save = st.form_submit_button("💾  Save changes", type="primary")
         if save:
@@ -290,18 +296,25 @@ def _edit_form(it: dict) -> None:
                 try:
                     vec = embedding_for(clean(name), clean(desc), cat)  # re-embed edited text
                 except ModelLoadError as exc:
+                    files.remove_image(path)
                     st.error("Could not load the AI model.")
                     st.code(str(exc))
                     return
-                if path:
-                    files.remove_image(it["image_path"])
+                current = db.get_item(it["id"])
+                if not current or current["status"] != "open":
+                    files.remove_image(path)
+                    st.warning("This report is no longer open. Changes were not saved.")
+                    return
                 db.update_item(it["id"], clean(name), clean(desc), cat, clean(loc), when,
-                               path or it["image_path"], vec, contact_number=clean(phone))
+                               path or current["image_path"], vec, contact_number=phone)
+                if path:
+                    files.remove_image(current["image_path"])
                 ui.safe_run_matching()
+                st.session_state["updated_report_id"] = it["id"]
                 st.session_state["manage_flash"] = "✅ Report updated successfully."
                 st.rerun()
-    if st.button("🗑️  Delete report", key=f"del_{it['id']}"):
-        _confirm_delete(it)  # opens the confirmation dialog
+        if st.button("🗑️  Delete report", key=f"del_{it['id']}"):
+            _confirm_delete(it)
 
 
 @st.dialog("Delete this report?")
@@ -311,8 +324,13 @@ def _confirm_delete(it: dict) -> None:
     st.warning("This cannot be undone. Any matches linked to this report will be removed too.")
     yes, no = st.columns(2)
     if yes.button("Yes, delete", key=f"yes_{it['id']}", type="primary"):
-        files.remove_image(it["image_path"])
+        # The administrator may have resolved the case while the dialog was open.
+        current = db.get_item(it["id"])
+        if not current or current["status"] != "open":
+            st.warning("This report is no longer open. Nothing was deleted.")
+            return
         db.delete_item(it["id"])
+        files.remove_image(current["image_path"])
         ui.safe_run_matching()
         st.session_state["manage_flash"] = "🗑️ Report deleted successfully."
         st.rerun()

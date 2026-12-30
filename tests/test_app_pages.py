@@ -130,3 +130,5 @@ def test_sidebar_keeps_the_fixed_ownership_disclaimer(isolated_db, monkeypatch):
     assert not at.exception
     sidebar_text = "\n".join(m.value for m in at.sidebar.markdown)
     assert "相似度不等于所有权证明" in sidebar_text
+    assert "not proof of identity" in sidebar_text
+    assert any("相似度不等于所有权证明" in m.value for m in at.main.markdown)

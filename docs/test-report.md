@@ -1,5 +1,8 @@
 # FindMate AI 第一版完整测试报告
 
+> **仓库补充报告，非课程附件 11**。第三次进展报告以附件 10《软件测试计划 V1.0》（FM-STP-2026-001）及其附录 B、表 23 为准。
+> 本文的 62 项回归和规模、浏览器测量对应 `c4eee6a`，不回填到课程验收基线。各版本和最新复核见[测试计划与证据对照](software-test-plan.md)。
+
 | 项目 | 内容 |
 |---|---|
 | 文档编号 | FM-TR-2026-003 |
@@ -97,7 +100,7 @@ JUnit XML 记录 tests=62、failures=0、errors=0、skipped=0、time=41.454 s、
 | AC-P0-12 | 编辑本人报告 | 通过 | 存储向量与重编码余弦≈1.0；旧配对重算并降分；其余 3 条报告与另一对候选逐字节/逐字段不变 |
 | AC-P0-13 | 未配置口令锁定 | 通过 | 旧会话被清空；显示 "No admin password is configured." + 配置步骤；无口令输入、无后台内容 |
 | AC-P0-14 | 结案与重开 | 通过 | 结案关闭双方并移出候选；后台重新打开双方后 run_matching 恢复原分数候选；只开一方不恢复 |
-| AC-P0-15 | 普通用户隐私 | 通过 | 七个公共/管理页面可见文本无任何邮箱与手机号；Manage 仅见本人查询；后台锁定页无联系方式 |
+| AC-P0-15 | 普通用户隐私 | 原文本扫描通过 | 扫描不含输入控件值；编辑框复核及修正见 6.6 节 |
 | AC-P0-16 | 模型缓存缺失降级 | 通过 | 空缓存离线子进程抛 ModelLoadError 含原因与恢复步骤；页面提示原因与 4 步恢复、不写半成品、保留表单；恢复后搜索与提交成功 |
 
 P0 判定：16/16 通过。逐条原始实测描述、边界口径（AC-05 日期夹取、AC-14 双方重开、AC-16 与 REL-001 一致的降级写入策略）见《P0 验收用例执行记录》。
@@ -190,7 +193,7 @@ LCP 取 PerformanceObserver(type='largest-contentful-paint') 最后一条（页�
 
 | 编号 | 验收口径 | 证据 | 判定 |
 |---|---|---|---|
-| NFR-PRI-001 | 邮箱与手机号只在管理员后台展示，普通用户界面任何位置不得出现 | AC-P0-15：七个公共/管理页面可见文本扫描，无任何他人邮箱与手机号；管理员后台 match_card(show_contacts=True) 与 All reports 表格才展示联系方式 | 通过 |
+| NFR-PRI-001 | 普通用户页面不展示他人邮箱与手机号 | AC-P0-15 原扫描覆盖正文、提示和表格，不含输入框值；补查发现旧版按邮箱检索会回填已存手机号。现已取消预填并加强自动化断言，邮箱归属验证仍属 P1 | 原结论限于扫描范围，修正见[复核记录](software-test-plan.md) |
 | NFR-PRI-002 | 数据库文件与 uploads/ 列入 .gitignore，演示数据一律虚构 | tests/test_nonfunctional.py::test_nfr_pri_002...：.gitignore 含 data/*.db、uploads/*、secrets.toml；源码树无 .db 文件，uploads/ 仅 .gitkeep；data/sample_data.py 10 条演示数据邮箱全部为 @example.com | 通过 |
 | NFR-PRI-003 | 未清除 EXIF、无保留期与删除工具两项限制须写入 PRIVACY.md 与本文档 | tests/test_nonfunctional.py::test_nfr_pri_003_and_rel_002... 核对 PRIVACY.md 含 EXIF "not removed"、no automatic deletion / retention period；SRS 表 14 与本报告第 8 节同步记录 | 通过 |
 
@@ -235,7 +238,7 @@ LCP 取 PerformanceObserver(type='largest-contentful-paint') 最后一条（页�
 | 浏览器级基准 | benchmarks/benchmark_browser.py → results/browser_pages_empty.json |
 | 规模与搜索基准 | benchmarks/benchmark_scale_search.py → results/perf_scale_search.json |
 | 测试与验收文档 | docs/p0-acceptance-test-record.md、docs/test-report.md、docs/performance-test-plan.md、docs/performance-test-report.md |
-| 原始记录（附件 12） | JUnit XML、全量 pytest 日志、基准结果 JSON、基准脚本与测试代码快照 |
+| 补充回归原始记录 | JUnit XML、全量 pytest 日志由测试工作区留存；基准 JSON、脚本与测试代码见仓库；[CI 记录](https://github.com/xhf147/findmate-ai/actions/runs/52743974928) |
 
 ```powershell
 # 全量回归（在 findmate-ai 仓库根目录执行）
@@ -261,6 +264,6 @@ playwright 仅在浏览器测量时使用，不写入 requirements.txt / require
 | SRS 9.3 表 22 / 9.5 | P1 用例与已知差距 | 第 7 节 |
 | SRS 4.1 表 11 | NFR-PERF-001～004 | 第 1、6.1–6.4 节；perf_1000.json、perf_0_pages.json、perf_scale_search.json、browser_pages_empty.json |
 | SRS 4.2–4.4 表 12–15 | NFR-SEC-001～003、NFR-PRI-001～003、NFR-REL-001～002 | 第 6.5–6.7 节；对应自动化用例 |
-| 第 2 次进展报告 / 附件 9 行动项 5、6 | 完善 P0 验收用例执行记录与完整测试报告；浏览器级首屏与 5000 条规模评估 | 本报告与附件 10–12 |
+| 第 2 次进展报告 / 附件 9 行动项 5、6 | P0 执行记录、浏览器级首屏与 5000 条规模评估 | 附件 10 附录 B、表 23 KI-06；仓库补充证据见本文第 5、6 节 |
 
 原始 JSON、JUnit XML 与日志为最终事实来源；文档中的数字均取自上列原始文件。
