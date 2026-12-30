@@ -1,0 +1,524 @@
+{
+  "arguments": {
+    "sizes": [
+      1000,
+      5000
+    ],
+    "seed": 20261217,
+    "planted_pairs": 200,
+    "match_repeats": 3,
+    "submit_repeats": 3,
+    "search_repeats": 5,
+    "pages": true,
+    "page_repeats": 1,
+    "page_timeout": 600,
+    "output": "benchmarks\\results\\perf_scale_search.json"
+  },
+  "environment": {
+    "captured_at": "2026-12-30T19:45:17+0800",
+    "os": "Windows-11-10.0.26300-SP0",
+    "system": "Windows",
+    "python": "3.12.8",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "cpu_count_logical": 20,
+    "ram_gb": 15.6,
+    "packages": {
+      "streamlit": "1.68.0",
+      "sentence-transformers": "6.3.0",
+      "torch": "2.15.0",
+      "scikit-learn": "1.10.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "Pillow": "13.0.0",
+      "pytest": "9.2.0"
+    }
+  },
+  "model_load_sec_excluded": 9.1193,
+  "results": [
+    {
+      "size": 1000,
+      "dataset": {
+        "size": 1000,
+        "lost": 500,
+        "found": 500,
+        "seed": 20261217,
+        "fictional": true,
+        "embedding_mode": "controlled_unit_vectors",
+        "planted_pairs": 200,
+        "categories": [
+          "Books & Stationery",
+          "Clothing & Accessories",
+          "Documents & Cards",
+          "Electronics",
+          "Keys",
+          "Other",
+          "Sports & Toys",
+          "Wallets & Bags"
+        ],
+        "unique_locations": 16,
+        "db_bytes_after_seed": 2093056
+      },
+      "matching": {
+        "what": "ai.matcher.run_matching(): full re-score of all open lost x found pairs",
+        "first_run_cold_cache_sec": 0.3624,
+        "pairs_stored_first_run": 200,
+        "runs": 3,
+        "samples_sec": [
+          0.1587,
+          0.1298,
+          0.1316
+        ],
+        "min_sec": 0.1298,
+        "median_sec": 0.1316,
+        "p95_sec": 0.1587,
+        "max_sec": 0.1587,
+        "pairs_stored_per_run": [
+          200,
+          200,
+          200
+        ],
+        "threshold_sec": 3.0,
+        "pass_reference": true
+      },
+      "submit_to_candidates": {
+        "what": "embedding_for(new report) -> db.add_item -> run_matching -> list_matches(pending, 0.60)",
+        "runs": 3,
+        "samples_sec": [
+          0.2077,
+          0.1746,
+          0.1774
+        ],
+        "min_sec": 0.1746,
+        "median_sec": 0.1774,
+        "p95_sec": 0.2077,
+        "max_sec": 0.2077,
+        "embedding_sec": {
+          "runs": 3,
+          "samples_sec": [
+            0.017,
+            0.0188,
+            0.0122
+          ],
+          "min_sec": 0.0122,
+          "median_sec": 0.017,
+          "p95_sec": 0.0188,
+          "max_sec": 0.0188
+        },
+        "run_matching_sec": {
+          "runs": 3,
+          "samples_sec": [
+            0.1804,
+            0.1437,
+            0.1559
+          ],
+          "min_sec": 0.1437,
+          "median_sec": 0.1559,
+          "p95_sec": 0.1804,
+          "max_sec": 0.1804
+        },
+        "candidate_fetch_sec": {
+          "runs": 3,
+          "samples_sec": [
+            0.0048,
+            0.0053,
+            0.0035
+          ],
+          "min_sec": 0.0035,
+          "median_sec": 0.0048,
+          "p95_sec": 0.0053,
+          "max_sec": 0.0053
+        },
+        "threshold_sec": 3.0,
+        "pass_reference": true
+      },
+      "smart_search": {
+        "runs": 5,
+        "samples_sec": [
+          0.0792,
+          0.0442,
+          0.0379,
+          0.0322,
+          0.0439
+        ],
+        "min_sec": 0.0322,
+        "median_sec": 0.0439,
+        "p95_sec": 0.0792,
+        "max_sec": 0.0792,
+        "what": "ai.matcher.semantic_search(query) over all open reports (embeds the query, ranks by cosine, top 20)",
+        "queries": [
+          "where is my black leather wallet with my bank cards",
+          "I found a blue smartphone with a cracked screen",
+          "lost a set of car keys with a red keychain",
+          "student identity card in a blue holder",
+          "something I can use to unlock my bike"
+        ],
+        "top_k_returned_last": 20,
+        "results_sorted_desc_last": true,
+        "threshold_sec": 1.0,
+        "threshold_applies": true,
+        "pass": true
+      },
+      "page_first_screen": {
+        "method": "streamlit.testing.v1.AppTest, server-side script render (no browser paint)",
+        "threshold_sec": 2.0,
+        "page_repeats": 1,
+        "cold_first_run_sec": 0.7142,
+        "errors": [],
+        "pages": [
+          {
+            "runs": 1,
+            "samples_sec": [
+              0.1564
+            ],
+            "min_sec": 0.1564,
+            "median_sec": 0.1564,
+            "p95_sec": 0.1564,
+            "max_sec": 0.1564,
+            "page": "📊  Dashboard",
+            "markdown_elements_last": 1203,
+            "pass": true
+          },
+          {
+            "runs": 1,
+            "samples_sec": [
+              0.0238
+            ],
+            "min_sec": 0.0238,
+            "median_sec": 0.0238,
+            "p95_sec": 0.0238,
+            "max_sec": 0.0238,
+            "page": "🔎  Report Lost Item",
+            "markdown_elements_last": 8,
+            "pass": true
+          },
+          {
+            "runs": 1,
+            "samples_sec": [
+              0.0097
+            ],
+            "min_sec": 0.0097,
+            "median_sec": 0.0097,
+            "p95_sec": 0.0097,
+            "max_sec": 0.0097,
+            "page": "📦  Report Found Item",
+            "markdown_elements_last": 8,
+            "pass": true
+          },
+          {
+            "runs": 1,
+            "samples_sec": [
+              0.0334
+            ],
+            "min_sec": 0.0334,
+            "median_sec": 0.0334,
+            "p95_sec": 0.0334,
+            "max_sec": 0.0334,
+            "page": "✨  Match Results",
+            "markdown_elements_last": 201,
+            "pass": true
+          },
+          {
+            "runs": 1,
+            "samples_sec": [
+              0.0133
+            ],
+            "min_sec": 0.0133,
+            "median_sec": 0.0133,
+            "p95_sec": 0.0133,
+            "max_sec": 0.0133,
+            "page": "🧠  Smart Search",
+            "markdown_elements_last": 7,
+            "pass": true
+          },
+          {
+            "runs": 1,
+            "samples_sec": [
+              0.012
+            ],
+            "min_sec": 0.012,
+            "median_sec": 0.012,
+            "p95_sec": 0.012,
+            "max_sec": 0.012,
+            "page": "🗂️  Manage Reports",
+            "markdown_elements_last": 7,
+            "pass": true
+          },
+          {
+            "runs": 1,
+            "samples_sec": [
+              0.0114
+            ],
+            "min_sec": 0.0114,
+            "median_sec": 0.0114,
+            "p95_sec": 0.0114,
+            "max_sec": 0.0114,
+            "page": "🛡️  Admin Dashboard",
+            "markdown_elements_last": 6,
+            "pass": true
+          }
+        ],
+        "all_pages_pass": true,
+        "dataset_size": 1000,
+        "note": "server-side AppTest render (NOT browser paint); at 5,000 reports this is a scale assessment"
+      },
+      "stable_no_exceptions": true,
+      "timed_runs_completed": true
+    },
+    {
+      "size": 5000,
+      "dataset": {
+        "size": 5000,
+        "lost": 2500,
+        "found": 2500,
+        "seed": 20261217,
+        "fictional": true,
+        "embedding_mode": "controlled_unit_vectors",
+        "planted_pairs": 200,
+        "categories": [
+          "Books & Stationery",
+          "Clothing & Accessories",
+          "Documents & Cards",
+          "Electronics",
+          "Keys",
+          "Other",
+          "Sports & Toys",
+          "Wallets & Bags"
+        ],
+        "unique_locations": 16,
+        "db_bytes_after_seed": 10383360
+      },
+      "matching": {
+        "what": "ai.matcher.run_matching(): full re-score of all open lost x found pairs",
+        "first_run_cold_cache_sec": 1.321,
+        "pairs_stored_first_run": 200,
+        "runs": 3,
+        "samples_sec": [
+          1.0279,
+          1.1713,
+          1.0068
+        ],
+        "min_sec": 1.0068,
+        "median_sec": 1.0279,
+        "p95_sec": 1.1713,
+        "max_sec": 1.1713,
+        "pairs_stored_per_run": [
+          200,
+          200,
+          200
+        ],
+        "threshold_sec": 3.0,
+        "pass_reference": true
+      },
+      "submit_to_candidates": {
+        "what": "embedding_for(new report) -> db.add_item -> run_matching -> list_matches(pending, 0.60)",
+        "runs": 3,
+        "samples_sec": [
+          1.0935,
+          1.1521,
+          1.162
+        ],
+        "min_sec": 1.0935,
+        "median_sec": 1.1521,
+        "p95_sec": 1.162,
+        "max_sec": 1.162,
+        "embedding_sec": {
+          "runs": 3,
+          "samples_sec": [
+            0.011,
+            0.0102,
+            0.0113
+          ],
+          "min_sec": 0.0102,
+          "median_sec": 0.011,
+          "p95_sec": 0.0113,
+          "max_sec": 0.0113
+        },
+        "run_matching_sec": {
+          "runs": 3,
+          "samples_sec": [
+            1.0749,
+            1.1329,
+            1.1433
+          ],
+          "min_sec": 1.0749,
+          "median_sec": 1.1329,
+          "p95_sec": 1.1433,
+          "max_sec": 1.1433
+        },
+        "candidate_fetch_sec": {
+          "runs": 3,
+          "samples_sec": [
+            0.0026,
+            0.0042,
+            0.0022
+          ],
+          "min_sec": 0.0022,
+          "median_sec": 0.0026,
+          "p95_sec": 0.0042,
+          "max_sec": 0.0042
+        },
+        "threshold_sec": 3.0,
+        "pass_reference": true
+      },
+      "smart_search": {
+        "runs": 5,
+        "samples_sec": [
+          0.1312,
+          0.3235,
+          0.1291,
+          0.1453,
+          0.1379
+        ],
+        "min_sec": 0.1291,
+        "median_sec": 0.1379,
+        "p95_sec": 0.3235,
+        "max_sec": 0.3235,
+        "what": "ai.matcher.semantic_search(query) over all open reports (embeds the query, ranks by cosine, top 20)",
+        "queries": [
+          "where is my black leather wallet with my bank cards",
+          "I found a blue smartphone with a cracked screen",
+          "lost a set of car keys with a red keychain",
+          "student identity card in a blue holder",
+          "something I can use to unlock my bike"
+        ],
+        "top_k_returned_last": 20,
+        "results_sorted_desc_last": true,
+        "threshold_sec": 1.0,
+        "threshold_applies": false,
+        "pass": null
+      },
+      "page_first_screen": {
+        "method": "streamlit.testing.v1.AppTest, server-side script render (no browser paint)",
+        "threshold_sec": 2.0,
+        "page_repeats": 1,
+        "cold_first_run_sec": 0.8557,
+        "errors": [],
+        "pages": [
+          {
+            "runs": 1,
+            "samples_sec": [
+              0.6591
+            ],
+            "min_sec": 0.6591,
+            "median_sec": 0.6591,
+            "p95_sec": 0.6591,
+            "max_sec": 0.6591,
+            "page": "📊  Dashboard",
+            "markdown_elements_last": 5200,
+            "pass": true
+          },
+          {
+            "runs": 1,
+            "samples_sec": [
+              0.0494
+            ],
+            "min_sec": 0.0494,
+            "median_sec": 0.0494,
+            "p95_sec": 0.0494,
+            "max_sec": 0.0494,
+            "page": "🔎  Report Lost Item",
+            "markdown_elements_last": 8,
+            "pass": true
+          },
+          {
+            "runs": 1,
+            "samples_sec": [
+              0.0124
+            ],
+            "min_sec": 0.0124,
+            "median_sec": 0.0124,
+            "p95_sec": 0.0124,
+            "max_sec": 0.0124,
+            "page": "📦  Report Found Item",
+            "markdown_elements_last": 8,
+            "pass": true
+          },
+          {
+            "runs": 1,
+            "samples_sec": [
+              0.0392
+            ],
+            "min_sec": 0.0392,
+            "median_sec": 0.0392,
+            "p95_sec": 0.0392,
+            "max_sec": 0.0392,
+            "page": "✨  Match Results",
+            "markdown_elements_last": 198,
+            "pass": true
+          },
+          {
+            "runs": 1,
+            "samples_sec": [
+              0.0116
+            ],
+            "min_sec": 0.0116,
+            "median_sec": 0.0116,
+            "p95_sec": 0.0116,
+            "max_sec": 0.0116,
+            "page": "🧠  Smart Search",
+            "markdown_elements_last": 7,
+            "pass": true
+          },
+          {
+            "runs": 1,
+            "samples_sec": [
+              0.0101
+            ],
+            "min_sec": 0.0101,
+            "median_sec": 0.0101,
+            "p95_sec": 0.0101,
+            "max_sec": 0.0101,
+            "page": "🗂️  Manage Reports",
+            "markdown_elements_last": 7,
+            "pass": true
+          },
+          {
+            "runs": 1,
+            "samples_sec": [
+              0.0097
+            ],
+            "min_sec": 0.0097,
+            "median_sec": 0.0097,
+            "p95_sec": 0.0097,
+            "max_sec": 0.0097,
+            "page": "🛡️  Admin Dashboard",
+            "markdown_elements_last": 6,
+            "pass": true
+          }
+        ],
+        "all_pages_pass": true,
+        "dataset_size": 5000,
+        "note": "server-side AppTest render (NOT browser paint); at 5,000 reports this is a scale assessment"
+      },
+      "stable_no_exceptions": true,
+      "timed_runs_completed": true
+    }
+  ],
+  "summary": {
+    "1000": {
+      "matching_median_sec": 0.1316,
+      "submit_median_sec": 0.1774,
+      "smart_search_median_sec": 0.0439,
+      "smart_search_max_sec": 0.0792,
+      "smart_search_pass": true,
+      "timed_runs_completed": true
+    },
+    "5000": {
+      "matching_median_sec": 1.0279,
+      "submit_median_sec": 1.1521,
+      "smart_search_median_sec": 0.1379,
+      "smart_search_max_sec": 0.3235,
+      "smart_search_pass": null,
+      "timed_runs_completed": true
+    }
+  },
+  "nfr_perf_003_pass": true,
+  "nfr_perf_004_5000_assessment": {
+    "completed": true,
+    "stable_no_exceptions": true,
+    "matching_median_sec": 1.0279,
+    "submit_median_sec": 1.1521,
+    "smart_search_median_sec": 0.1379,
+    "threshold_note": "SRS NFR-PERF-004 states 5,000 reports supported on one instance without a time threshold"
+  }
+}

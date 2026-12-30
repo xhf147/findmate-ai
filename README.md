@@ -219,9 +219,17 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-The suite covers form validation, admin-password loading (missing, blank, revoked default, secret vs. environment variable),
-and end-to-end tests that open every page and log in to the Admin Dashboard using Streamlit's `AppTest`.
-Tests use a temporary database, so they never touch `data/findmate.db`.
+The suite (62 tests) covers form validation, admin-password loading (missing, blank, revoked default, secret vs. environment variable),
+end-to-end page tests that open every page and log in to the Admin Dashboard using Streamlit's `AppTest`, the 16 SRS P0
+acceptance cases AC-P0-01..16 (`tests/test_acceptance_p0.py`), and non-functional checks for uploads, privacy disclosures
+and atomic writes (`tests/test_nonfunctional.py`). Tests use a temporary database, so they never touch `data/findmate.db`.
+
+Test evidence and reports:
+
+- [`docs/p0-acceptance-test-record.md`](docs/p0-acceptance-test-record.md) - P0 acceptance execution record (AC-P0-01..16)
+- [`docs/test-report.md`](docs/test-report.md) - full test report: 62 tests, performance/scale, browser FCP/LCP, known issues
+- [`docs/performance-test-report.md`](docs/performance-test-report.md) - stage-2 performance report (FM-TR-2026-002)
+- [`benchmarks/README.md`](benchmarks/README.md) - how to reproduce the benchmarks (AppTest, Edge browser, 1,000/5,000 reports)
 
 ## Deploying to Streamlit Community Cloud
 

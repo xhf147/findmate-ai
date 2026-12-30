@@ -13,7 +13,7 @@
 - 小组分工：**组长 房源浩**；成员罗明涛、熊福霖。
 - 协作主仓库：`https://github.com/xhf147/findmate-ai`；第二阶段的主线提交为 `eda7df1`（5 个）。
 - 本阶段由熊福霖完成 GitHub 同步，向 `main` 推送 5 个提交，覆盖性能测试方案与基准、CI 与协作模板、侧栏固定提示与测试、同步记录。
-- GitHub Actions 最终 run `49990892191`（head `eda7df1`）**success**；本地最终验证 `compileall` 退出 0、`pytest` 42 passed。
+- GitHub Actions run `49990892191`（head `eda7df1`）**success**；本地最终验证 `compileall` 退出 0、`pytest` 42 passed。
 - 原始参考仓库 `alpha5-rdx/findmate-ai` 的 `main` 为 `efe28bd`，保持不变。
 
 ## 2 仓库与分支

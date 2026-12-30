@@ -1,0 +1,262 @@
+{
+  "what": "browser-level first screen: document FCP/LCP (Edge headless, local) and in-app page switch latency",
+  "arguments": {
+    "url": null,
+    "port": 8531,
+    "dataset": "empty",
+    "channel": "msedge",
+    "rounds": 5,
+    "load_repeats": 3,
+    "settle_ms": 800,
+    "timeout_ms": 60000,
+    "output": "benchmarks\\results\\browser_pages_empty.json"
+  },
+  "environment": {
+    "captured_at": "2026-12-30T19:44:22+0800",
+    "os": "Windows-11-10.0.26300-SP0",
+    "system": "Windows",
+    "python": "3.12.8",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13650HX",
+    "cpu_count_logical": 20,
+    "ram_gb": 15.6,
+    "packages": {
+      "streamlit": "1.68.0",
+      "sentence-transformers": "6.3.0",
+      "torch": "2.15.0",
+      "scikit-learn": "1.10.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "Pillow": "13.0.0",
+      "pytest": "9.2.0"
+    },
+    "browser": "159.0.4402.78",
+    "browser_channel": "msedge",
+    "playwright": "1.66.1",
+    "machine": "AMD64"
+  },
+  "dataset": {
+    "size": 0,
+    "fictional": true,
+    "note": "empty database (no reports)"
+  },
+  "url": "http://127.0.0.1:8531",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "threshold_page_sec": 2.0,
+  "document_loads": {
+    "method": "new browser context per sample; goto(load) -> hero H1 visible; FCP/LCP after settle wait",
+    "samples": [
+      {
+        "hero_ready_ms": 5248.1,
+        "ttfb_ms": 12.0,
+        "dom_content_loaded_ms": 250.0,
+        "load_event_ms": 292.8,
+        "first_paint_ms": 296.0,
+        "fcp_ms": 376.0,
+        "lcp_ms": 4916.0,
+        "lcp_tag": "DIV",
+        "lcp_entries": 2.0,
+        "iteration": 1,
+        "kind": "cold_browser_profile"
+      },
+      {
+        "hero_ready_ms": 4113.7,
+        "ttfb_ms": 3538.9,
+        "dom_content_loaded_ms": 3734.4,
+        "load_event_ms": 3769.1,
+        "first_paint_ms": 3784.0,
+        "fcp_ms": 3828.0,
+        "lcp_ms": 4128.0,
+        "lcp_tag": "DIV",
+        "lcp_entries": 2.0,
+        "iteration": 2,
+        "kind": "warm_browser_cache"
+      },
+      {
+        "hero_ready_ms": 4440.1,
+        "ttfb_ms": 3838.4,
+        "dom_content_loaded_ms": 4040.9,
+        "load_event_ms": 4075.5,
+        "first_paint_ms": 4080.0,
+        "fcp_ms": 4132.0,
+        "lcp_ms": 4460.0,
+        "lcp_tag": "DIV",
+        "lcp_entries": 3.0,
+        "iteration": 3,
+        "kind": "warm_browser_cache"
+      }
+    ],
+    "cold_first": {
+      "hero_ready_ms": 5248.1,
+      "ttfb_ms": 12.0,
+      "dom_content_loaded_ms": 250.0,
+      "load_event_ms": 292.8,
+      "first_paint_ms": 296.0,
+      "fcp_ms": 376.0,
+      "lcp_ms": 4916.0,
+      "lcp_tag": "DIV",
+      "lcp_entries": 2.0,
+      "iteration": 1,
+      "kind": "cold_browser_profile"
+    },
+    "warm": [
+      {
+        "hero_ready_ms": 4113.7,
+        "ttfb_ms": 3538.9,
+        "dom_content_loaded_ms": 3734.4,
+        "load_event_ms": 3769.1,
+        "first_paint_ms": 3784.0,
+        "fcp_ms": 3828.0,
+        "lcp_ms": 4128.0,
+        "lcp_tag": "DIV",
+        "lcp_entries": 2.0,
+        "iteration": 2,
+        "kind": "warm_browser_cache"
+      },
+      {
+        "hero_ready_ms": 4440.1,
+        "ttfb_ms": 3838.4,
+        "dom_content_loaded_ms": 4040.9,
+        "load_event_ms": 4075.5,
+        "first_paint_ms": 4080.0,
+        "fcp_ms": 4132.0,
+        "lcp_ms": 4460.0,
+        "lcp_tag": "DIV",
+        "lcp_entries": 3.0,
+        "iteration": 3,
+        "kind": "warm_browser_cache"
+      }
+    ],
+    "settle_ms": 800
+  },
+  "page_first_screen_in_app": {
+    "method": "already connected Streamlit session: click sidebar label -> that page's hero H1 visible; settled = additionally Streamlit status widget gone",
+    "what": "page first screen after the local app has started (the title/NFR-PERF-002 scenario)",
+    "threshold_sec": 2.0,
+    "rounds": 5,
+    "data_size": 0,
+    "pages": [
+      {
+        "page": "Dashboard",
+        "marker_h1": "Bring lost things home.",
+        "runs": 4,
+        "samples_ms": [
+          139.7,
+          79.0,
+          75.3,
+          107.8
+        ],
+        "min_ms": 75.3,
+        "median_ms": 93.4,
+        "max_ms": 139.7,
+        "settled_median_ms": 95.3,
+        "pass": true
+      },
+      {
+        "page": "Report Lost Item",
+        "marker_h1": "Report a Lost Item",
+        "runs": 5,
+        "samples_ms": [
+          476.6,
+          258.7,
+          134.5,
+          229.5,
+          248.8
+        ],
+        "min_ms": 134.5,
+        "median_ms": 248.8,
+        "max_ms": 476.6,
+        "settled_median_ms": 251.8,
+        "pass": true
+      },
+      {
+        "page": "Report Found Item",
+        "marker_h1": "Report a Found Item",
+        "runs": 5,
+        "samples_ms": [
+          211.5,
+          229.2,
+          231.6,
+          231.1,
+          230.4
+        ],
+        "min_ms": 211.5,
+        "median_ms": 230.4,
+        "max_ms": 231.6,
+        "settled_median_ms": 232.2,
+        "pass": true
+      },
+      {
+        "page": "Match Results",
+        "marker_h1": "Match Results",
+        "runs": 5,
+        "samples_ms": [
+          104.0,
+          197.2,
+          116.9,
+          65.8,
+          93.5
+        ],
+        "min_ms": 65.8,
+        "median_ms": 104.0,
+        "max_ms": 197.2,
+        "settled_median_ms": 106.6,
+        "pass": true
+      },
+      {
+        "page": "Smart Search",
+        "marker_h1": "Smart Search",
+        "runs": 5,
+        "samples_ms": [
+          103.0,
+          230.2,
+          129.1,
+          242.9,
+          152.1
+        ],
+        "min_ms": 103.0,
+        "median_ms": 152.1,
+        "max_ms": 242.9,
+        "settled_median_ms": 154.0,
+        "pass": true
+      },
+      {
+        "page": "Manage Reports",
+        "marker_h1": "Manage Reports",
+        "runs": 5,
+        "samples_ms": [
+          203.0,
+          137.1,
+          230.6,
+          231.7,
+          229.1
+        ],
+        "min_ms": 137.1,
+        "median_ms": 229.1,
+        "max_ms": 231.7,
+        "settled_median_ms": 230.4,
+        "pass": true
+      },
+      {
+        "page": "Admin Dashboard",
+        "marker_h1": "Admin Dashboard",
+        "runs": 5,
+        "samples_ms": [
+          488.3,
+          230.7,
+          122.7,
+          231.5,
+          52.1
+        ],
+        "min_ms": 52.1,
+        "median_ms": 230.7,
+        "max_ms": 488.3,
+        "settled_median_ms": 232.7,
+        "pass": true
+      }
+    ],
+    "all_pages_pass": true
+  }
+}
